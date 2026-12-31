@@ -1,44 +1,76 @@
-import product1 from "../assets/products/product-01.jpg";
-import product2 from "../assets/products/product-02.jpg";
-import product3 from "../assets/products/product-03.jpg";
-import product4 from "../assets/products/product-04.jpg";
-
 const products = [
   {
     id: 1,
-    name: "Classic Cotton Shirt",
-    price: 45,
-    image: product1,
-    category: "Men",
+    name: "Classic White Shirt",
+    category: "Shirts",
+    price: 35,
+    image: "https://images.unsplash.com/photo-1603252109303-2751441dd157?w=800",
     description:
-      "A classic cotton shirt designed for comfortable everyday wear.",
+      "A premium classic white shirt with a modern slim fit. Perfect for casual and formal occasions.",
+    sizes: ["S", "M", "L", "XL"],
   },
-
   {
     id: 2,
-    name: "Premium Casual Shirt",
-    price: 55,
-    image: product2,
-    category: "Men",
-    description: "A premium casual shirt with a clean modern design.",
+    name: "Black Casual Shirt",
+    category: "Shirts",
+    price: 40,
+    image: "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=800",
+    description: "A stylish black shirt made with comfortable premium fabric.",
+    sizes: ["S", "M", "L", "XL"],
   },
-
   {
     id: 3,
-    name: "Modern Oversized Shirt",
-    price: 60,
-    image: product3,
-    category: "Women",
-    description: "A modern oversized shirt made for a relaxed everyday style.",
+    name: "Premium Beige T-Shirt",
+    category: "T-Shirts",
+    price: 25,
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800",
+    description: "Minimalist beige T-shirt for everyday comfort.",
+    sizes: ["S", "M", "L", "XL"],
   },
-
   {
     id: 4,
     name: "Classic Denim Jacket",
-    price: 85,
-    image: product4,
-    category: "Men",
-    description: "A timeless denim jacket suitable for casual outfits.",
+    category: "Jackets",
+    price: 65,
+    image: "https://images.unsplash.com/photo-1576995853123-5a10305d93c0?w=800",
+    description: "A timeless denim jacket designed for a modern wardrobe.",
+    sizes: ["M", "L", "XL"],
+  },
+  {
+    id: 5,
+    name: "Slim Fit Black Jeans",
+    category: "Pants",
+    price: 55,
+    image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=800",
+    description: "Modern slim fit jeans with premium denim fabric.",
+    sizes: ["30", "32", "34", "36"],
+  },
+  {
+    id: 6,
+    name: "Casual Summer Outfit",
+    category: "T-Shirts",
+    price: 30,
+    image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=800",
+    description: "Lightweight and comfortable summer clothing.",
+    sizes: ["S", "M", "L", "XL"],
+  },
+  {
+    id: 7,
+    name: "Premium Brown Jacket",
+    category: "Jackets",
+    price: 90,
+    image: "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=800",
+    description: "Premium jacket with a sophisticated design.",
+    sizes: ["M", "L", "XL"],
+  },
+  {
+    id: 8,
+    name: "Classic Blue Jeans",
+    category: "Pants",
+    price: 50,
+    image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800",
+    description: "Classic blue jeans suitable for everyday outfits.",
+    sizes: ["30", "32", "34", "36"],
   },
 ];
 

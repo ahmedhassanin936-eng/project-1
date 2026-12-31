@@ -1,41 +1,74 @@
-import { Search, User, ShoppingBag, Menu } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
+import { ShoppingBag, Menu, X } from "lucide-react";
+import { useState } from "react";
+import { useShop } from "../context/ShopContext";
 
 function Navbar() {
+  const { cartCount } = useShop();
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const navClass = ({ isActive }) =>
+    `text-sm transition hover:text-gray-500 ${
+      isActive ? "text-black font-semibold" : "text-gray-600"
+    }`;
+
   return (
-    <nav className="flex items-center justify-between py-5 px-4 md:px-8">
-      {/* Logo */}
-      <Link to="/" className="text-2xl font-semibold tracking-widest">
-        FOREVER
-      </Link>
-
-      {/* Navigation */}
-      <div className="hidden md:flex gap-6 text-sm">
-        <Link to="/">HOME</Link>
-        <Link to="/collection">COLLECTION</Link>
-        <Link to="/about">ABOUT</Link>
-        <Link to="/contact">CONTACT</Link>
-      </div>
-
-      {/* Actions */}
-      <div className="flex items-center gap-4">
-        <button>
-          <Search size={21} />
+    <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 h-20 flex items-center justify-between">
+        <button
+          className="md:hidden"
+          onClick={() => setMenuOpen(!menuOpen)}
+          aria-label="Toggle menu"
+        >
+          {menuOpen ? <X /> : <Menu />}
         </button>
 
-        <Link to="/login">
-          <User size={21} />
+        <Link to="/" className="text-2xl font-bold tracking-widest">
+          MODERN.
         </Link>
 
-        <Link to="/cart">
-          <ShoppingBag size={21} />
-        </Link>
+        <nav className="hidden md:flex items-center gap-8">
+          <NavLink to="/" className={navClass}>
+            Home
+          </NavLink>
+          <NavLink to="/collection" className={navClass}>
+            Collection
+          </NavLink>
+          <NavLink to="/about" className={navClass}>
+            About
+          </NavLink>
+          <NavLink to="/contact" className={navClass}>
+            Contact
+          </NavLink>
+        </nav>
 
-        <button className="md:hidden">
-          <Menu size={22} />
-        </button>
+        <Link to="/cart" className="relative p-2" aria-label="Shopping cart">
+          <ShoppingBag size={23} />
+          {cartCount > 0 && (
+            <span className="absolute -top-1 -right-1 bg-black text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
+              {cartCount}
+            </span>
+          )}
+        </Link>
       </div>
-    </nav>
+
+      {menuOpen && (
+        <nav className="md:hidden flex flex-col gap-5 px-6 py-6 border-t bg-white">
+          <NavLink onClick={() => setMenuOpen(false)} to="/">
+            Home
+          </NavLink>
+          <NavLink onClick={() => setMenuOpen(false)} to="/collection">
+            Collection
+          </NavLink>
+          <NavLink onClick={() => setMenuOpen(false)} to="/about">
+            About
+          </NavLink>
+          <NavLink onClick={() => setMenuOpen(false)} to="/contact">
+            Contact
+          </NavLink>
+        </nav>
+      )}
+    </header>
   );
 }
 

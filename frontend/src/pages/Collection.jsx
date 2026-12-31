@@ -1,50 +1,90 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import products from "../data/products";
-import ProductCard from "../components/ProductCard.jsx";
+import ProductCard from "../components/ProductCard";
+import { Search } from "lucide-react";
 
 function Collection() {
+  const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
+  const [sort, setSort] = useState("default");
 
-  const filteredProducts =
-    category === "All"
-      ? products
-      : products.filter((product) => product.category === category);
+  const categories = ["All", ...new Set(products.map((p) => p.category))];
+
+  const filteredProducts = useMemo(() => {
+    let result = products.filter((product) => {
+      const matchesSearch = product.name
+        .toLowerCase()
+        .includes(search.toLowerCase());
+      const matchesCategory =
+        category === "All" || product.category === category;
+      return matchesSearch && matchesCategory;
+    });
+
+    if (sort === "low") result.sort((a, b) => a.price - b.price);
+    if (sort === "high") result.sort((a, b) => b.price - a.price);
+
+    return result;
+  }, [search, category, sort]);
 
   return (
-    <section className="py-12 px-4 md:px-8">
-      {/* Header */}
-      <div className="mb-10">
-        <h1 className="text-3xl font-medium">Collection</h1>
-
-        <p className="text-gray-500 mt-2">
-          Explore our latest fashion collection.
-        </p>
+    <main className="max-w-7xl mx-auto px-4 md:px-8 py-14">
+      <div className="text-center mb-12">
+        <p className="text-xs tracking-widest text-gray-500 mb-3">EXPLORE</p>
+        <h1 className="text-4xl font-semibold">Our Collection</h1>
+        <p className="text-gray-500 mt-3">Discover your new favorite style.</p>
       </div>
 
-      {/* Categories */}
-      <div className="flex gap-3 mb-10 flex-wrap">
-        {["All", "Men", "Women"].map((item) => (
-          <button
-            key={item}
-            onClick={() => setCategory(item)}
-            className={`px-5 py-2 border text-sm transition ${
-              category === item
-                ? "bg-black text-white"
-                : "bg-white text-gray-700 hover:bg-gray-100"
-            }`}
+      <div className="flex flex-col md:flex-row gap-4 justify-between mb-10">
+        <div className="relative w-full md:max-w-sm">
+          <Search className="absolute left-3 top-3 text-gray-400" size={19} />
+          <input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search products..."
+            className="w-full border border-gray-300 pl-10 pr-4 py-3 outline-none focus:border-black"
+          />
+        </div>
+
+        <div className="flex gap-3">
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className="border border-gray-300 px-3 py-3 bg-white"
           >
-            {item}
-          </button>
-        ))}
+            {categories.map((item) => (
+              <option key={item}>{item}</option>
+            ))}
+          </select>
+
+          <select
+            value={sort}
+            onChange={(e) => setSort(e.target.value)}
+            className="border border-gray-300 px-3 py-3 bg-white"
+          >
+            <option value="default">Sort By</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
       </div>
 
-      {/* Products */}
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5">
-        {filteredProducts.map((product) => (
-          <ProductCard key={product.id} product={product} />
-        ))}
-      </div>
-    </section>
+      <p className="text-sm text-gray-500 mb-6">
+        {filteredProducts.length} products found
+      </p>
+
+      {filteredProducts.length ? (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-5 gap-y-10">
+          {filteredProducts.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-20">
+          <h2 className="text-xl font-medium">No products found</h2>
+          <p className="text-gray-500 mt-2">Try another search.</p>
+        </div>
+      )}
+    </main>
   );
 }
 
